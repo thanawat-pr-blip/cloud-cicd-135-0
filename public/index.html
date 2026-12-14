@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CI/CD Lab</title>
+<style>
+body { font-family: system-ui, sans-serif; background: #f5f7fb; margin: 0; min-height: 100vh; display: grid; place-items: center; }
+.card { background: white; margin: 16px; padding: 32px 40px; border-radius: 16px; border-top: 8px solid #f38020; box-shadow: 0 10px 30px #0002; }
+h1 { margin-top: 0; color: #14213d; }
+.tag { background: #14213d; color: white; padding: 2px 10px; border-radius: 99px; }
+</style></head>
+<body><main class="card">
+<h1>CI/CD Lab ของ ธนวัฒน์ ประจันบาน</h1>
+<p>รหัสนักศึกษา 135-0</p>
+<p>เวอร์ชันหน้าเว็บ: <span class="tag">1.0.0</span></p>
+<p>สถานะจาก API: <b id="status">กำลังโหลด...</b></p>
+<p>เว็บนี้ deploy อัตโนมัติจาก GitHub ผ่าน Cloudflare Pages</p>
+</main>
+<script>
+const statusElement = document.getElementById("status");
+fetch("/api/status")
+  .then((response) => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  })
+  .then((data) => {
+    statusElement.textContent = `${data.status} · API v${data.version} · ${data.time}`;
+  })
+  .catch(() => {
+    statusElement.textContent = "เรียก API ไม่สำเร็จ";
+  });
+</script></body></html>
+
+
